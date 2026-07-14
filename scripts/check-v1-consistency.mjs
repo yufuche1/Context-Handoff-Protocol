@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { join } from "node:path";
 
 const requiredFiles = [
   "SPEC.md",
@@ -64,10 +65,32 @@ for (const file of normativeFiles) {
   }
 }
 
-const jsonFiles = execFileSync("git", ["ls-files", "*.json"], { encoding: "utf8" })
-  .trim()
-  .split(/\r?\n/)
-  .filter(Boolean);
+function listJsonFiles(dir = ".") {
+  const files = [];
+  for (const entry of readdirSync(dir)) {
+    if (entry === ".git" || entry === "node_modules") continue;
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) {
+      files.push(...listJsonFiles(path));
+    } else if (path.endsWith(".json")) {
+      files.push(path.replaceAll("\\", "/").replace(/^\.\//, ""));
+    }
+  }
+  return files;
+}
+
+function trackedJsonFiles() {
+  try {
+    return execFileSync("git", ["ls-files", "*.json"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean);
+  } catch {
+    return listJsonFiles();
+  }
+}
+
+const jsonFiles = trackedJsonFiles();
 
 for (const file of jsonFiles) {
   JSON.parse(readFileSync(file, "utf8"));

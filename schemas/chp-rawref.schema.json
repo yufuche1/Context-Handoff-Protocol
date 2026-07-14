@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chp.dev/schemas/chp-rawref.schema.json",
+  "title": "CHP RawRef",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "raw_ref_id",
+    "source_type",
+    "source_uri",
+    "resolver",
+    "access_hint"
+  ],
+  "properties": {
+    "raw_ref_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["conversation", "document", "ticket", "url", "custom"]
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "span": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "resolver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access_hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "purpose"],
+      "properties": {
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max_scope": {
+          "type": "string"
+        }
+      }
+    },
+    "retention_hint": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "legal_hold": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

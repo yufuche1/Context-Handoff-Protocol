@@ -1,0 +1,10 @@
+{
+  "name": "chp-sdk-js",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "pretest": "node -e \"const fs=require('node:fs'); for (const dep of ['ajv','ajv-formats']) { if(!fs.existsSync('../server/node_modules/' + dep + '/package.json')) { console.error('Install reference server dependencies first: cd ../server && npm install'); process.exit(1); } }\"",
+    "test": "node --test test/*.test.js"
+  }
+}

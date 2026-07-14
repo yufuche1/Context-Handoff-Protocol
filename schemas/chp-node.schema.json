@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chp.dev/schemas/chp-node.schema.json",
+  "title": "CHP ContextNode",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_id",
+    "context_id",
+    "parents",
+    "operation",
+    "payload",
+    "payload_hash",
+    "created_by",
+    "created_at",
+    "signature"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "create_context",
+        "append_claims",
+        "add_raw_ref",
+        "update_quality",
+        "request_consent",
+        "grant_consent",
+        "deny_consent",
+        "revoke_raw_access",
+        "revoke_context_access",
+        "supersede_claim",
+        "invalidate_claim",
+        "merge_context",
+        "tombstone_context"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "payload_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        { "required": ["user"] },
+        { "required": ["agent"] },
+        { "required": ["service"] }
+      ],
+      "properties": {
+        "user": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value", "issuer", "kid", "alg"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["jws"]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alg": {
+          "type": "string",
+          "enum": ["EdDSA", "ES256"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chp.dev/schemas/examples/sales-renewal-handoff.v1.schema.json",
+  "title": "Sales Renewal Handoff v1",
+  "allOf": [
+    {
+      "$ref": "../chp-package.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "sales.renewal_handoff.v1"
+        },
+        "purpose": {
+          "const": "renewal_risk_analysis"
+        }
+      }
+    }
+  ]
+}

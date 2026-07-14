@@ -1,0 +1,5 @@
+{
+  "context_id": "ctx_branch_fixture",
+  "parent": "sha256:root",
+  "heads": ["sha256:sales_head", "sha256:legal_head"]
+}

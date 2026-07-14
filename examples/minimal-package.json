@@ -1,0 +1,89 @@
+{
+  "context_id": "ctx_renewal_001",
+  "chp_version": "0.1",
+  "schema": "sales.renewal_handoff.v1",
+  "purpose": "renewal_risk_analysis",
+  "heads": ["sha256:node_create_001"],
+  "claims": [
+    {
+      "claim_id": "claim_001",
+      "type": "fact",
+      "text": "The customer has two performance-related support tickets in the last 60 days.",
+      "structured_value": {
+        "ticket_count": 2,
+        "category": "performance",
+        "window_days": 60
+      },
+      "confidence": "high",
+      "status": "active",
+      "derived_from": [
+        {
+          "raw_ref_id": "raw_ticket_8841",
+          "span": "fields:title,description",
+          "content_hash": "sha256:ticket8841hash"
+        }
+      ],
+      "generated_by": {
+        "agent": "agent:crm-context-compiler",
+        "model": "context-compiler-v1",
+        "run": "run_001"
+      },
+      "attributed_to": ["subject:acct_team_scoped"],
+      "created_at": "2026-07-12T10:00:00Z"
+    }
+  ],
+  "raw_refs": [
+    {
+      "raw_ref_id": "raw_ticket_8841",
+      "source_type": "ticket",
+      "source_uri": "ticket:T-8841",
+      "span": "fields:title,description",
+      "content_hash": "sha256:ticket8841hash",
+      "resolver": "https://ctx.example.com/raw/resolve",
+      "access_hint": {
+        "actions": ["read_excerpt"],
+        "purpose": "renewal_risk_analysis",
+        "audience": "agent:renewal-risk-agent",
+        "expires_at": "2026-08-12T00:00:00Z"
+      },
+      "retention_hint": {
+        "expires_at": "2026-12-31T00:00:00Z"
+      }
+    }
+  ],
+  "policy": {
+    "subject": "subject:acct_team_scoped",
+    "agent": "agent:renewal-risk-agent",
+    "organization": "org:example",
+    "tenant": "tenant:example-prod",
+    "actions": ["read_context", "append_node"],
+    "purpose": "renewal_risk_analysis",
+    "scope": {
+      "context_id": "ctx_renewal_001"
+    },
+    "expires_at": "2026-08-12T00:00:00Z",
+    "constraints": {
+      "raw_access": "resolver_only"
+    }
+  },
+  "provenance": {
+    "user": "subject:acct_team_scoped",
+    "agent": "agent:crm-context-compiler",
+    "model": "context-compiler-v1",
+    "run": "run_001",
+    "sources": ["raw_ticket_8841"],
+    "scoped_subject": "subject:acct_team_scoped"
+  },
+  "quality": {
+    "confidence": "high",
+    "freshness": "2026-07-12T10:00:00Z",
+    "completeness": "partial",
+    "staleness": [],
+    "conflicts": [],
+    "unsupported_claims": [],
+    "raw_access_status": {
+      "raw_ticket_8841": "available_on_demand"
+    }
+  },
+  "extensions": {}
+}

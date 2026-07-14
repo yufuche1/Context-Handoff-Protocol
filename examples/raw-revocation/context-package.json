@@ -1,0 +1,50 @@
+{
+  "context_id": "ctx_raw_revocation_demo",
+  "chp_version": "0.1",
+  "schema": "sales.renewal_handoff.v1",
+  "purpose": "renewal_risk_analysis",
+  "heads": ["sha256:raw_create"],
+  "claims": [
+    {
+      "claim_id": "claim_ticket_signal",
+      "type": "fact",
+      "text": "Support ticket T-8841 indicates a performance concern.",
+      "confidence": "high",
+      "status": "active",
+      "derived_from": [{ "raw_ref_id": "raw_ticket_8841" }],
+      "generated_by": { "agent": "agent:crm-context-compiler" },
+      "created_at": "2026-07-12T10:00:00Z"
+    }
+  ],
+  "raw_refs": [
+    {
+      "raw_ref_id": "raw_ticket_8841",
+      "source_type": "ticket",
+      "source_uri": "ticket:T-8841",
+      "resolver": "https://ctx.example.com/raw/resolve",
+      "access_hint": {
+        "actions": ["read_excerpt"],
+        "purpose": "renewal_risk_analysis"
+      }
+    }
+  ],
+  "policy": {
+    "subject": "subject:acct_team_scoped",
+    "agent": "agent:renewal-risk-agent",
+    "actions": ["read_context", "append_node", "resolve_raw"],
+    "purpose": "renewal_risk_analysis",
+    "scope": { "context_id": "ctx_raw_revocation_demo" }
+  },
+  "provenance": {
+    "agent": "agent:crm-context-compiler",
+    "sources": ["raw_ticket_8841"]
+  },
+  "quality": {
+    "confidence": "high",
+    "freshness": "2026-07-12T10:00:00Z",
+    "completeness": "partial",
+    "raw_access_status": {
+      "raw_ticket_8841": "available_on_demand"
+    }
+  }
+}

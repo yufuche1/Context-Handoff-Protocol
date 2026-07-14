@@ -1,0 +1,47 @@
+{
+  "context_id": "ctx_sales_renewal_demo",
+  "chp_version": "0.1",
+  "schema": "sales.renewal_handoff.v1",
+  "purpose": "renewal_risk_analysis",
+  "heads": ["sha256:sales_create"],
+  "claims": [
+    {
+      "claim_id": "claim_support_risk",
+      "type": "fact",
+      "text": "The customer has two recent performance tickets.",
+      "confidence": "high",
+      "status": "active",
+      "derived_from": [{ "raw_ref_id": "raw_ticket_8841" }],
+      "generated_by": { "agent": "agent:crm-context-compiler" },
+      "created_at": "2026-07-12T10:00:00Z"
+    }
+  ],
+  "raw_refs": [
+    {
+      "raw_ref_id": "raw_ticket_8841",
+      "source_type": "ticket",
+      "source_uri": "ticket:T-8841",
+      "resolver": "https://ctx.example.com/raw/resolve",
+      "access_hint": {
+        "actions": ["read_excerpt"],
+        "purpose": "renewal_risk_analysis"
+      }
+    }
+  ],
+  "policy": {
+    "subject": "subject:acct_team_scoped",
+    "agent": "agent:renewal-risk-agent",
+    "actions": ["read_context", "append_node", "resolve_raw"],
+    "purpose": "renewal_risk_analysis",
+    "scope": { "context_id": "ctx_sales_renewal_demo" }
+  },
+  "provenance": {
+    "agent": "agent:crm-context-compiler",
+    "sources": ["raw_ticket_8841"]
+  },
+  "quality": {
+    "confidence": "high",
+    "freshness": "2026-07-12T10:00:00Z",
+    "completeness": "partial"
+  }
+}

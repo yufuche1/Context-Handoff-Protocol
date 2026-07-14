@@ -1,0 +1,11 @@
+{
+  "tag": "chp-payload-v0.1",
+  "input": {
+    "b": 2,
+    "a": {
+      "d": 4,
+      "c": 3
+    }
+  },
+  "expected_hash": "sha256:e4738b998fb3bb06774e34a8a65fe2f5b6d5413c2f4cad71eb9c1351419bcf8e"
+}

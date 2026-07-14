@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: reference/server/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install reference server dependencies
+        working-directory: reference/server
+        run: npm ci
+
+      - name: Test reference server
+        working-directory: reference/server
+        run: npm test
+
+      - name: Test conformance package
+        working-directory: conformance
+        run: npm test
+
+      - name: Test conformance from repo root
+        run: node --test conformance/tests/*.test.js
+
+      - name: Test JavaScript SDK
+        working-directory: reference/sdk-js
+        run: npm test
+
+      - name: Test Python SDK
+        working-directory: reference/sdk-python
+        run: python -m unittest discover -s . -p '*test*.py' -v
+
+      - name: Check repository consistency
+        run: node scripts/check-v1-consistency.mjs
+
+      - name: Check whitespace
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            git diff --check "origin/${{ github.base_ref }}...HEAD"
+          elif [[ "${{ github.event.before }}" == "0000000000000000000000000000000000000000" ]]; then
+            git diff --check "$(git hash-object -t tree /dev/null)..HEAD"
+          elif ! git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            git diff --check "$(git hash-object -t tree /dev/null)..HEAD"
+          else
+            git diff --check "${{ github.event.before }}..HEAD"
+          fi

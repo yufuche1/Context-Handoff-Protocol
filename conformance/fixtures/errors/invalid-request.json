@@ -1,0 +1,8 @@
+{
+  "name": "invalid-request",
+  "request": {},
+  "expected": {
+    "status": 400,
+    "code": "chp.invalid_request"
+  }
+}

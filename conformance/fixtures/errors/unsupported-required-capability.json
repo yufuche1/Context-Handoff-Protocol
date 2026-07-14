@@ -1,0 +1,41 @@
+{
+  "name": "unsupported-required-capability",
+  "request": {
+    "data": {
+      "package": {
+        "context_id": "ctx_error_unsupported_requires_001",
+        "chp_version": "0.1",
+        "schema": "sales.renewal_handoff.v1",
+        "purpose": "renewal_risk_analysis",
+        "heads": ["pending"],
+        "claims": [],
+        "raw_refs": [],
+        "policy": {
+          "subject": "subject:acct_team_scoped",
+          "agent": "agent:renewal-risk-agent",
+          "actions": ["read_context"],
+          "purpose": "renewal_risk_analysis",
+          "scope": {
+            "context_id": "ctx_error_unsupported_requires_001"
+          }
+        },
+        "provenance": {
+          "agent": "agent:crm-context-compiler"
+        },
+        "quality": {
+          "confidence": "medium",
+          "freshness": "2026-07-12T10:00:00Z",
+          "completeness": "partial"
+        },
+        "requires": ["x-acme-regulated-claim-review.v1"]
+      },
+      "created_by": {
+        "agent": "agent:crm-context-compiler"
+      }
+    }
+  },
+  "expected": {
+    "status": 400,
+    "code": "chp.unsupported_required_capability"
+  }
+}

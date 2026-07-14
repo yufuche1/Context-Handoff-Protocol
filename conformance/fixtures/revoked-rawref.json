@@ -1,0 +1,17 @@
+{
+  "name": "revoked-rawref",
+  "request": {
+    "context_id": "ctx_raw_policy_001",
+    "raw_ref_ids": ["raw_ticket_1"],
+    "requested_actions": ["read_excerpt"],
+    "purpose": "renewal_risk_analysis",
+    "requester": {
+      "agent": "agent:renewal-risk-agent",
+      "user": "subject:acct_team_scoped"
+    }
+  },
+  "expected": {
+    "status": "revoked",
+    "reason": "source_access_revoked"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    "schema",
+    "history",
+    "verification",
+    "rawref",
+    "replay",
+    "extension",
+    "errors"
+  ]
+}

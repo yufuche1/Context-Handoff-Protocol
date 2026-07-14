@@ -1,0 +1,8 @@
+{
+  "user": "subject:acct_team_scoped",
+  "agent": "agent:crm-context-compiler",
+  "model": "context-compiler-v1",
+  "run": "run_001",
+  "sources": ["raw_ticket_8841"],
+  "scoped_subject": "subject:acct_team_scoped"
+}

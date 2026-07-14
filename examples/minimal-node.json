@@ -1,0 +1,50 @@
+{
+  "node_id": "sha256:80f740b04ef45512e399ac5927484040ad33c49c779b6d3e28f6d7506326eff8",
+  "context_id": "ctx_renewal_001",
+  "parents": [],
+  "operation": "create_context",
+  "payload": {
+    "package": {
+      "context_id": "ctx_renewal_001",
+      "chp_version": "0.1",
+      "schema": "sales.renewal_handoff.v1",
+      "purpose": "renewal_risk_analysis",
+      "heads": [
+        "pending"
+      ],
+      "claims": [],
+      "raw_refs": [],
+      "policy": {
+        "subject": "subject:acct_team_scoped",
+        "agent": "agent:renewal-risk-agent",
+        "actions": [
+          "read_context"
+        ],
+        "purpose": "renewal_risk_analysis",
+        "scope": {
+          "context_id": "ctx_renewal_001"
+        }
+      },
+      "provenance": {
+        "agent": "agent:crm-context-compiler"
+      },
+      "quality": {
+        "confidence": "medium",
+        "freshness": "2026-07-12T10:00:00Z",
+        "completeness": "partial"
+      }
+    }
+  },
+  "payload_hash": "sha256:9affce54156208f03681e2c586956ea711cb9364461c45cd96d465cc7a8c6b1e",
+  "created_by": {
+    "agent": "agent:crm-context-compiler"
+  },
+  "created_at": "2026-07-12T10:00:00Z",
+  "signature": {
+    "type": "jws",
+    "value": "mock:sha256:80f740b04ef45512e399ac5927484040ad33c49c779b6d3e28f6d7506326eff8",
+    "issuer": "issuer:chp-reference-server",
+    "kid": "reference-key-1",
+    "alg": "EdDSA"
+  }
+}

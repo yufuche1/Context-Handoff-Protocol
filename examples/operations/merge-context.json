@@ -1,0 +1,15 @@
+{
+  "operation": "merge_context",
+  "payload": {
+    "merged_heads": ["sha256:sales_head", "sha256:legal_head"],
+    "merge_policy": "human_reviewed",
+    "claims_added": ["claim_merged_001"],
+    "conflicts": [
+      {
+        "left": "claim_sales_001",
+        "right": "claim_legal_001",
+        "resolution": "kept_both_requires_review"
+      }
+    ]
+  }
+}

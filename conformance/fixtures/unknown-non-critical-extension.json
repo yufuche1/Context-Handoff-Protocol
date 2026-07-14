@@ -1,0 +1,6 @@
+{
+  "extensions": {
+    "x-acme-routing-group": "enterprise-renewals"
+  },
+  "expected_result": "ignore"
+}

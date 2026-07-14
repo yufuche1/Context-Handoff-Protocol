@@ -1,0 +1,16 @@
+{
+  "subject": "subject:acct_team_scoped",
+  "agent": "agent:renewal-risk-agent",
+  "organization": "org:example",
+  "tenant": "tenant:example-prod",
+  "actions": ["read_context", "append_node", "resolve_raw"],
+  "purpose": "renewal_risk_analysis",
+  "scope": {
+    "context_id": "ctx_renewal_001",
+    "raw_ref_ids": ["raw_ticket_8841"]
+  },
+  "expires_at": "2026-08-12T00:00:00Z",
+  "constraints": {
+    "max_raw_scope": "quoted_spans_only"
+  }
+}

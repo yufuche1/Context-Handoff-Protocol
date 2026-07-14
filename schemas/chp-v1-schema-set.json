@@ -1,0 +1,12 @@
+{
+  "chp_version": "1.0.0",
+  "compatible_chp_versions": ["0.1", "1.0-rc.1", "1.0.0"],
+  "schemas": [
+    "chp-package.schema.json",
+    "chp-node.schema.json",
+    "chp-claim.schema.json",
+    "chp-rawref.schema.json",
+    "chp-policy.schema.json",
+    "chp-provenance.schema.json"
+  ]
+}

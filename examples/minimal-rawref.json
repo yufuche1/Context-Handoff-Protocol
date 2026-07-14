@@ -1,0 +1,17 @@
+{
+  "raw_ref_id": "raw_ticket_8841",
+  "source_type": "ticket",
+  "source_uri": "ticket:T-8841",
+  "span": "fields:title,description",
+  "content_hash": "sha256:ticket8841hash",
+  "resolver": "https://ctx.example.com/raw/resolve",
+  "access_hint": {
+    "actions": ["read_excerpt"],
+    "purpose": "renewal_risk_analysis",
+    "audience": "agent:renewal-risk-agent",
+    "expires_at": "2026-08-12T00:00:00Z"
+  },
+  "retention_hint": {
+    "expires_at": "2026-12-31T00:00:00Z"
+  }
+}

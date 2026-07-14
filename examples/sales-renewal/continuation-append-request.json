@@ -1,0 +1,18 @@
+{
+  "operation": "append_claims",
+  "payload": {
+    "claims": [
+      {
+        "claim_id": "claim_renewal_action",
+        "type": "recommendation",
+        "text": "Review performance remediation before sending renewal pricing.",
+        "confidence": "medium",
+        "status": "active",
+        "derived_from": [{ "raw_ref_id": "raw_ticket_8841" }],
+        "generated_by": { "agent": "agent:renewal-risk-agent" },
+        "created_at": "2026-07-12T10:05:00Z"
+      }
+    ]
+  },
+  "created_by": { "agent": "agent:renewal-risk-agent" }
+}

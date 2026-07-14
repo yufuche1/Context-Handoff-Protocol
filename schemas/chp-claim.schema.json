@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chp.dev/schemas/chp-claim.schema.json",
+  "title": "CHP Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "type",
+    "text",
+    "confidence",
+    "status",
+    "derived_from",
+    "generated_by",
+    "created_at"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": ["fact", "conclusion", "decision", "question", "risk", "recommendation"]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "structured_value": true,
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "unsupported",
+        "unverified",
+        "source_revoked",
+        "stale",
+        "superseded",
+        "conflicted"
+      ]
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["raw_ref_id"],
+        "properties": {
+          "raw_ref_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span": {
+            "type": "string"
+          },
+          "content_hash": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent"],
+      "properties": {
+        "agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string"
+        },
+        "run": {
+          "type": "string"
+        }
+      }
+    },
+    "attributed_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "operation": "revoke_raw_access",
+  "payload": {
+    "raw_ref_ids": ["raw_ticket_8841"],
+    "reason": "source_access_revoked",
+    "revoked_by": { "service": "service:policy" }
+  },
+  "created_by": { "service": "service:policy" }
+}

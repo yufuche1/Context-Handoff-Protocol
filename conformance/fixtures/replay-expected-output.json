@@ -1,0 +1,12 @@
+{
+  "context_id": "ctx_conf_expected",
+  "claim_status_after_raw_revocation": "source_revoked",
+  "required_checks": [
+    "schema_valid",
+    "hash_valid",
+    "signature_valid",
+    "trust_valid",
+    "parents_valid",
+    "extensions_valid"
+  ]
+}

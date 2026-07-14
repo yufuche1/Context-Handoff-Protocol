@@ -1,0 +1,14 @@
+{
+  "context_id": "ctx_raw_revocation_demo",
+  "head": "sha256:raw_revoked",
+  "claims": [
+    {
+      "claim_id": "claim_ticket_signal",
+      "status": "source_revoked",
+      "derived_from": [{ "raw_ref_id": "raw_ticket_8841" }]
+    }
+  ],
+  "raw_access_status": {
+    "raw_ticket_8841": "revoked"
+  }
+}

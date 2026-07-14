@@ -1,0 +1,17 @@
+{
+  "name": "denied-rawref-purpose",
+  "request": {
+    "context_id": "ctx_raw_policy_001",
+    "raw_ref_ids": ["raw_ticket_1"],
+    "requested_actions": ["read_excerpt"],
+    "purpose": "wrong_purpose",
+    "requester": {
+      "agent": "agent:renewal-risk-agent",
+      "user": "subject:acct_team_scoped"
+    }
+  },
+  "expected": {
+    "status": "denied",
+    "reason": "purpose_not_allowed"
+  }
+}

@@ -9,7 +9,7 @@ Use a structured attachment named `chp_context`.
 ```json
 {
   "name": "chp_context",
-  "content_type": "application/chp+json;version=0.1",
+  "content_type": "application/chp+json;version=1.0",
   "data": {
     "context_id": "ctx_renewal_001",
     "head": "sha256:node_002",

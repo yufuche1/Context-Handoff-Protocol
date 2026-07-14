@@ -69,7 +69,7 @@ test("client creates, reads, appends, verifies, replays, and resolves raw refs",
         {
           claim_id: "claim_js_1",
           type: "fact",
-          text: "The SDK can append a CHP claim.",
+          text: "The reference client can append a CHP claim.",
           confidence: "high",
           status: "active",
           derived_from: [{ raw_ref_id: "raw_js_1" }],

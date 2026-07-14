@@ -6,7 +6,7 @@ CHP `1.0.0` is the current stable protocol release. Security reports should targ
 
 ## Reporting a Vulnerability
 
-Report vulnerabilities privately through GitHub private vulnerability reporting before public disclosure.
+Report vulnerabilities privately through GitHub private vulnerability reporting before public disclosure. If private vulnerability reporting is unavailable, open a GitHub issue with the title prefix `SECURITY:` and include only a high-level impact summary; maintainers should move reproduction details to a private channel before discussing exploit specifics.
 
 Include:
 

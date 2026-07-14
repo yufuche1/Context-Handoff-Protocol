@@ -6,14 +6,14 @@ The HTTP+JSON API is a CHP v1.0 profile. Implementations that claim this profile
 
 ## Media Type and Versioning
 
-For the current compatibility media type, clients should send:
+For the v1.0 HTTP+JSON profile, clients should send:
 
 ```http
-Content-Type: application/chp+json;version=0.1
-Accept: application/chp+json;version=0.1
+Content-Type: application/chp+json;version=1.0
+Accept: application/chp+json;version=1.0
 ```
 
-Servers may also accept `application/json` during reference implementation development, but conforming clients should use the CHP media type.
+Servers may also accept `application/chp+json;version=0.1` for legacy wire compatibility and `application/json` during reference implementation development, but conforming v1.0 clients should use the v1.0 CHP media type.
 
 ## Authentication Headers
 

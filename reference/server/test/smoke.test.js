@@ -20,7 +20,7 @@ function call(method, path, body) {
       {
         method,
         headers: {
-          "content-type": "application/chp+json;version=0.1",
+          "content-type": "application/chp+json;version=1.0",
           ...(payload ? { "content-length": Buffer.byteLength(payload) } : {})
         }
       },
@@ -54,7 +54,7 @@ function callRaw(method, path, payload) {
       {
         method,
         headers: {
-          "content-type": "application/chp+json;version=0.1",
+          "content-type": "application/chp+json;version=1.0",
           ...(payload ? { "content-length": Buffer.byteLength(payload) } : {})
         }
       },

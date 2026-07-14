@@ -6,7 +6,7 @@ import { Store } from "./store.js";
 function send(res, status, body) {
   const payload = JSON.stringify(body);
   res.writeHead(status, {
-    "content-type": "application/chp+json;version=0.1",
+    "content-type": "application/chp+json;version=1.0",
     "content-length": Buffer.byteLength(payload)
   });
   res.end(payload);

@@ -29,7 +29,7 @@ class CaptureHandler(BaseHTTPRequestHandler):
         response = {"data": {"path": self.path, "payload": payload}, "meta": {}}
         encoded = json.dumps(response).encode("utf-8")
         self.send_response(200)
-        self.send_header("content-type", "application/chp+json;version=0.1")
+        self.send_header("content-type", "application/chp+json;version=1.0")
         self.send_header("content-length", str(len(encoded)))
         self.end_headers()
         self.wfile.write(encoded)
@@ -81,7 +81,7 @@ class ChpClientTest(unittest.TestCase):
             CaptureHandler.calls[0]["payload"],
         )
         self.assertEqual(
-            "application/chp+json;version=0.1",
+            "application/chp+json;version=1.0",
             CaptureHandler.calls[0]["content_type"],
         )
 

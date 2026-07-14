@@ -12,7 +12,7 @@
 - RawRef resolver conformance coverage.
 - Signing and trust profile specification.
 - Implementer, producer, consumer, and release-checklist docs.
-- Reference server and SDK smoke coverage.
+- Reference server and reference client smoke coverage.
 
 ## Compatibility
 

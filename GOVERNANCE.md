@@ -29,7 +29,7 @@ CHP defines conformance levels so implementers can claim precise compatibility i
 
 Reference conformance fixtures live in `conformance/fixtures/`. The first conformance runner lives in `conformance/tests/`.
 
-The current runner is a v1.0 core/reference-profile suite. It exercises create, append, verify, RawRef allowed/denied/revoked, critical-extension rejection, replay, and source-revoked degradation. Its current coverage and future profile work are mapped in `conformance/core-must-matrix.md`; it is not an external certification authority.
+The current runner is a v1.0 core/reference-profile suite. It exercises create, append, verify, critical-extension rejection, replay, and source-revoked degradation, plus RawRef Resolver Profile decisions for the reference server. Its current coverage and future profile work are mapped in `conformance/core-must-matrix.md`; it is not an external certification authority.
 
 An implementation should only claim a level when it passes fixtures and tests that explicitly cover that level.
 

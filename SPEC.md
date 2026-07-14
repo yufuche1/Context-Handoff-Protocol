@@ -189,7 +189,7 @@ CHP v1.0 is ready when:
 - the canonicalization, hashing, signing, and trust inputs are deterministic;
 - the core API profile defines request envelopes, response envelopes, error codes, and idempotency behavior;
 - the core replay algorithm is deterministic and conformance-tested;
-- RawRef resolution is deny-by-default and conformance-tested;
+- RawRef references never imply raw data sharing, and RawRef Resolver Profile behavior is separately conformance-tested;
 - required capabilities and critical extensions have deterministic accept/reject behavior;
 - optional profiles are clearly separated from core requirements;
 - a third-party implementation can run the conformance suite without depending on the reference server internals.

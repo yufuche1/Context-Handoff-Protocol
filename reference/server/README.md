@@ -1,6 +1,6 @@
 # CHP Reference Server
 
-Minimal CHP reference vertical slice with v0.1- and `1.0-rc.1`-compatible wire behavior for CHP `1.0.0`.
+Minimal CHP reference vertical slice for CHP `1.0.0`, using the v1.0 media type while accepting v0.1 and `1.0-rc.1` package artifacts during the v1.0 transition.
 
 ## Stack
 

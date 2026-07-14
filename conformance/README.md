@@ -1,6 +1,6 @@
 # CHP Core Conformance
 
-This package contains the CHP v1.0 core/reference-profile suite (`1.0.0`). It is reusable by implementations through its `call` and `verifyHistory` adapters; it is not full external certification.
+This package contains the CHP v1.0 core conformance fixtures and adapter-first runner (`1.0.0`). Implementations provide `call` and `verifyHistory` adapters; reference-server integration lives in `reference/server/test/`. This package is not full external certification.
 
 Coverage is organized by fixture category:
 

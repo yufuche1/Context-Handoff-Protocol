@@ -3,7 +3,7 @@ from urllib import error, request
 from urllib.parse import quote
 
 
-MEDIA_TYPE = "application/chp+json;version=0.1"
+MEDIA_TYPE = "application/chp+json;version=1.0"
 
 
 class ChpError(Exception):

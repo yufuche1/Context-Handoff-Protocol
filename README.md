@@ -51,7 +51,7 @@ CHP focuses on a complete protocol base:
 - Context package format
 - Context node append-only history
 - Claim-level provenance
-- RawRef authorization and resolution
+- RawRef references without implicit raw sharing
 - Policy model
 - Context quality and degradation
 - Identity and trust registry model
@@ -64,7 +64,7 @@ CHP focuses on a complete protocol base:
 - Reference implementation
 - Conformance fixtures and tests
 
-The `1.0.0` release includes the protocol docs, schemas, reference server, conformance runner, SDK wrappers, examples, A2A/MCP profiles, governance, and security policy. Existing v0.1 and `1.0-rc.1` wire artifacts remain accepted during the v1.0 transition.
+The `1.0.0` release includes the protocol docs, schemas, reference server, conformance runner, reference client wrappers, examples, A2A/MCP profiles, governance, and security policy. Existing v0.1 and `1.0-rc.1` wire artifacts remain accepted during the v1.0 transition.
 
 ## Repository Layout
 
@@ -111,7 +111,7 @@ conformance/
 
 CHP is a stable v1.0 protocol (`1.0.0`). Core requirements and optional profiles are defined in `docs/profiles.md`; existing v0.1 and `1.0-rc.1` fixtures and reference behavior remain supported during the v1.0 transition.
 
-The reference server and conformance runner are intentionally minimal. They prove the core create, append, verify, RawRef resolve, revocation, and replay loop; production deployments still need real identity, policy, storage, and JWS integrations.
+The reference server and conformance runner are intentionally minimal. They prove the core create, append, verify, revocation, and replay loop, plus reference RawRef resolver behavior. Production deployments still need real identity, policy, storage, and JWS integrations.
 
 ## First-Time Reader Path
 
@@ -136,9 +136,9 @@ Prerequisites:
 - Git
 - Node.js 22 or newer
 - npm
-- Python 3 for the Python SDK smoke test
+- Python 3 for the Python reference client smoke test
 
-On Windows, confirm that `python --version` prints a real Python 3 version. Some Windows installs resolve `python` to a Microsoft Store stub; if that happens, install Python 3 or run the Python SDK command with the full path to a real Python interpreter.
+On Windows, confirm that `python --version` prints a real Python 3 version. Some Windows installs resolve `python` to a Microsoft Store stub; if that happens, install Python 3 or run the Python reference client command with the full path to a real Python interpreter.
 
 If you clone the annotated release tag directly, Git may print a detached HEAD message or say the tag is not a commit before checking out the tagged commit. That is normal for inspecting `v1.0.0`.
 

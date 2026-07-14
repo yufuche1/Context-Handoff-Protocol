@@ -80,7 +80,7 @@ A Signing Profile verifier MUST reject a signed object when:
 
 CHP hashes and signs canonical JSON, not raw bytes as received.
 
-CHP canonical JSON is the RFC 8785 JSON Canonicalization Scheme (JCS). The repository canonicalization fixture at `conformance/fixtures/canonical-json.json` is a v1.0 interoperability vector for that algorithm.
+CHP canonical JSON is the RFC 8785 JSON Canonicalization Scheme (JCS). The repository canonicalization fixture at `conformance/fixtures/canonical-json.json` is a v1.0 interoperability vector for that algorithm. The reference helper operates on already-validated JSON values and rejects JavaScript-only values such as `undefined`, `NaN`, and `Infinity`; production Signing Profile implementations should use an independently reviewed JCS implementation.
 
 CHP canonical JSON MUST:
 

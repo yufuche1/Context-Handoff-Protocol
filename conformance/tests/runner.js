@@ -89,9 +89,10 @@ async function check(checks, name, fn) {
   }
 }
 
-export async function runConformance({ call, verifyHistory }) {
+export async function runConformance({ call, verifyHistory, profiles = [] }) {
   const contextId = `ctx_conf_${Date.now()}`;
   const checks = [];
+  const enabledProfiles = new Set(profiles);
 
   await check(checks, "health", async () => {
     const response = await call("GET", "/health");
@@ -190,37 +191,39 @@ export async function runConformance({ call, verifyHistory }) {
     await check(checks, `verification ${name}`, () => verifyFixture(verifyHistory, fixture(`verification/${name}.json`)));
   }
 
-  await check(checks, "allowed rawref", async () => {
-    await expectRawDecision(call, "allowed-rawref.json", contextId);
-  });
+  if (enabledProfiles.has("rawref")) {
+    await check(checks, "allowed rawref", async () => {
+      await expectRawDecision(call, "allowed-rawref.json", contextId);
+    });
 
-  for (const name of ["denied-rawref-purpose.json", "denied-rawref-action.json"]) {
-    await check(checks, fixture(name).name, async () => {
-      await expectRawDecision(call, name, contextId);
+    for (const name of ["denied-rawref-purpose.json", "denied-rawref-action.json"]) {
+      await check(checks, fixture(name).name, async () => {
+        await expectRawDecision(call, name, contextId);
+      });
+    }
+
+    await check(checks, "denied-rawref-audience", async () => {
+      const audienceContextId = `${contextId}_audience`;
+      const audiencePackage = packageFor(audienceContextId);
+      audiencePackage.raw_refs[0].access_hint.audience = "agent:other";
+      const created = await call("POST", "/contexts", {
+        data: { package: audiencePackage, created_by: { agent: "agent:crm-context-compiler" } }
+      });
+      assert.equal(created.status, 201);
+      await expectRawDecision(call, "denied-rawref-audience.json", audienceContextId);
+    });
+
+    await check(checks, "expired-rawref", async () => {
+      const expiredContextId = `${contextId}_expired`;
+      const expiredPackage = packageFor(expiredContextId);
+      expiredPackage.policy.expires_at = "2000-01-01T00:00:00Z";
+      const created = await call("POST", "/contexts", {
+        data: { package: expiredPackage, created_by: { agent: "agent:crm-context-compiler" } }
+      });
+      assert.equal(created.status, 201);
+      await expectRawDecision(call, "expired-rawref.json", expiredContextId);
     });
   }
-
-  await check(checks, "denied-rawref-audience", async () => {
-    const audienceContextId = `${contextId}_audience`;
-    const audiencePackage = packageFor(audienceContextId);
-    audiencePackage.raw_refs[0].access_hint.audience = "agent:other";
-    const created = await call("POST", "/contexts", {
-      data: { package: audiencePackage, created_by: { agent: "agent:crm-context-compiler" } }
-    });
-    assert.equal(created.status, 201);
-    await expectRawDecision(call, "denied-rawref-audience.json", audienceContextId);
-  });
-
-  await check(checks, "expired-rawref", async () => {
-    const expiredContextId = `${contextId}_expired`;
-    const expiredPackage = packageFor(expiredContextId);
-    expiredPackage.policy.expires_at = "2000-01-01T00:00:00Z";
-    const created = await call("POST", "/contexts", {
-      data: { package: expiredPackage, created_by: { agent: "agent:crm-context-compiler" } }
-    });
-    assert.equal(created.status, 201);
-    await expectRawDecision(call, "expired-rawref.json", expiredContextId);
-  });
 
   await check(checks, "revoke rawref", async () => {
     const response = await call("POST", `/contexts/${contextId}/nodes`, {
@@ -237,9 +240,11 @@ export async function runConformance({ call, verifyHistory }) {
     if (response.status !== 201) throw new Error(`revoke failed: ${response.status}`);
   });
 
-  await check(checks, "revoked rawref", async () => {
-    await expectRawDecision(call, "revoked-rawref.json", contextId);
-  });
+  if (enabledProfiles.has("rawref")) {
+    await check(checks, "revoked rawref", async () => {
+      await expectRawDecision(call, "revoked-rawref.json", contextId);
+    });
+  }
 
   await check(checks, "replay source revoked", async () => {
     const expected = fixture("replay-expected-output.json");

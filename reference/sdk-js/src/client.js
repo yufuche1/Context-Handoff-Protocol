@@ -39,8 +39,8 @@ export class ChpClient {
     const response = await this.fetch(`${this.baseUrl}${path}`, {
       method,
       headers: {
-        "content-type": "application/chp+json;version=0.1",
-        accept: "application/chp+json;version=0.1"
+        "content-type": "application/chp+json;version=1.0",
+        accept: "application/chp+json;version=1.0"
       },
       body: data === undefined ? undefined : JSON.stringify({ data })
     });

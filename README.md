@@ -1,10 +1,17 @@
 # Context Handoff Protocol
 
-## Definition
+Portable, permissioned, verifiable context handoff for AI agents and workflow systems.
 
-Context Handoff Protocol, CHP, is an open protocol for portable, permissioned, verifiable working context across agents, users, and enterprise systems.
+Context Handoff Protocol, CHP, is an open protocol that lets agents, users, and systems pass working context forward without dumping private history, raw data, or unverifiable state.
 
-CHP defines how a system packages task context, evidence references, policy, provenance, and history so another user, agent, or service can continue work without receiving an uncontrolled dump of private state.
+Use CHP when:
+
+- one agent or workflow needs to continue another's work;
+- context needs evidence, provenance, policy, and history instead of a prompt paste;
+- raw data must stay behind governed references;
+- receivers need to verify what they received before trusting or replaying it.
+
+New here? Start with [Quickstart](docs/quickstart.md), then [Profiles](docs/profiles.md), then [Specification](SPEC.md).
 
 ## Why CHP Exists
 

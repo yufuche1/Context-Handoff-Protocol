@@ -24,6 +24,12 @@ Implementations that expose HTTP APIs MUST follow `docs/api-conventions.md`.
 
 Implementations that resolve raw data MUST follow `docs/authorization.md`.
 
+## Enterprise Context Gateway Profile
+
+The Enterprise Context Gateway Profile is a candidate OPTIONAL profile in CHP v1.0. Implementations MAY follow `docs/profiles-enterprise-context-gateway.md` for enterprise-safe handoff, but MUST NOT claim support until profile conformance tests exist and pass.
+
+This profile defines enterprise-safe display manifests, gateway resolver modes, short-lived grants, audit metadata, and degraded display behavior. It does not define an enterprise gateway product, storage layer, UI, IAM system, consent service, or agent runtime.
+
 ## Signing Profile
 
 Core requires the signed-node envelope and deterministic hash/node-id validation. Implementations claiming the Signing Profile MUST validate the detached JWS and resolve trust-registry metadata as defined in `docs/security.md` and `docs/trust-registry.md`. Reference mock signatures are reference-server behavior, not a Signing Profile implementation.

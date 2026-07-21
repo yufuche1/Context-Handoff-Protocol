@@ -6,6 +6,8 @@ Implementations that resolve raw data MUST claim the RawRef Resolver Profile. Co
 
 Consent flow is part of the optional Consent Profile. Core RawRef resolution still MUST deny access when required authorization is missing.
 
+Enterprise deployments that expose gateway-mediated display, resolver modes, and short-lived grants may also claim the optional Enterprise Context Gateway Profile defined in `docs/profiles-enterprise-context-gateway.md`.
+
 ## Policy Data Contract
 
 A `Policy` describes intended access constraints for context package and raw reference usage.
@@ -182,6 +184,10 @@ Reveal levels:
 | `excerpt` | Quoted spans or selected fields returned. |
 | `redacted` | Content returned with masking. |
 | `full` | Full raw object returned. |
+
+The Enterprise Context Gateway Profile refines these reveal levels into resolver modes such as `metadata`, `redacted_excerpt`, `step_detail`, and `full_raw`.
+
+Enterprise gateway requests use `requested_modes` to declare those resolver modes while retaining `requested_actions` for the authorization action category.
 
 Redaction reasons:
 

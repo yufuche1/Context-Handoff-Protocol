@@ -11,7 +11,7 @@ Use CHP when:
 - raw data must stay behind governed references;
 - receivers need to verify what they received before trusting or replaying it.
 
-New here? Start with [Quickstart](docs/quickstart.md), then [Profiles](docs/profiles.md), then [Specification](SPEC.md).
+New here? Start with [Quickstart](docs/quickstart.md), then [Profiles](docs/profiles.md), then [Specification](SPEC.md). For enterprise-safe gateway-mediated handoff, see the [Enterprise Context Gateway Profile](docs/profiles-enterprise-context-gateway.md).
 
 ## Why CHP Exists
 
@@ -34,6 +34,7 @@ CHP is deliberately narrow.
 - CHP is not a UI product.
 - CHP is not a memory dump format.
 - CHP is not a replacement for enterprise IAM, policy engines, or data stores.
+- CHP is not an enterprise context gateway; it defines how gateways interoperate with handoff packages.
 - CHP does not define blockchain consensus.
 - CHP does not define CRDT-based collaborative editing.
 - CHP does not require sharing raw data.
@@ -70,6 +71,8 @@ CHP focuses on a complete protocol base:
 - A2A and MCP profiles
 - Reference implementation
 - Conformance fixtures and tests
+
+Optional profiles, including the [Enterprise Context Gateway Profile](docs/profiles-enterprise-context-gateway.md), build on this base without changing core CHP semantics.
 
 The `1.0.0` release includes the protocol docs, schemas, reference server, conformance runner, reference client wrappers, examples, A2A/MCP profiles, governance, and security policy. Existing v0.1 and `1.0-rc.1` wire artifacts remain accepted during the v1.0 transition.
 

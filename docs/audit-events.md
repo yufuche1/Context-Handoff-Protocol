@@ -4,6 +4,8 @@ CHP audit events record important context, authorization, raw access, consent, r
 
 The envelope is CloudEvents-style but intentionally small for v1.0.
 
+The optional Enterprise Context Gateway Profile adds gateway resolve and short-lived grant audit metadata without requiring raw content to be shared downstream.
+
 ## Audit Event Envelope
 
 | Field | Required | Meaning |
@@ -47,12 +49,22 @@ Example:
 | `chp.raw.resolve.requested` | RawRef resolution is requested. |
 | `chp.raw.resolve.allowed` | RawRef resolution returns data. |
 | `chp.raw.resolve.denied` | RawRef resolution is denied. |
+| `chp.raw.resolve.expired` | A grant, token, policy, or reference is expired. |
+| `chp.raw.resolve.unavailable` | Source system or raw object cannot be reached. |
 | `chp.consent.requested` | Human/admin approval is requested. |
 | `chp.consent.granted` | Consent is granted. |
 | `chp.consent.denied` | Consent is denied. |
 | `chp.raw.revoked` | Raw access is revoked. |
 | `chp.claim.invalidated` | Claim is invalidated or degraded. |
 | `chp.context.merged` | Branches are merged. |
+
+## Enterprise Context Gateway Audit Events
+
+The candidate Enterprise Context Gateway Profile defines gateway-specific audit metadata. These events are required only for implementations that claim that profile after profile conformance tests exist.
+
+| Event type | When emitted |
+|---|---|
+| `chp.gateway.grant.issued` | A short-lived gateway grant is issued. |
 
 ## Downstream Invalidation Event
 
